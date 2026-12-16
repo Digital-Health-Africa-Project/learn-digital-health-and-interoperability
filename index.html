@@ -6,28 +6,9 @@
   <meta name="description" content="Learning resources on health data interoperability and health data spaces.">
   <title>Learn Health Data Interoperability and Health Data Spaces</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./app.js?v=vodan-order-20261124" defer></script>
+  <script src="./app.js?v=cards-20261216" defer></script>
 
   <style>
-    .architecture-figure {
-      margin: 1.5rem 0;
-    }
-
-    .architecture-figure img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
-    #map-diagram > section {
-      flex: 1 1 14rem;
-      align-self: stretch;
-    }
-
-    #map-diagram h3 {
-      margin-top: 0;
-    }
-
     #recommendations li {
       margin-block: .5rem;
     }
@@ -158,25 +139,6 @@
       <p id="count" role="status">Loading resources…</p>
       <noscript><p>Enable JavaScript to browse the directory.</p></noscript>
       <div id="results"></div>
-    </section>
-
-    <section id="map" class="panel" aria-labelledby="map-title">
-      <h2 id="map-title" data-fr="Carte de l’interopérabilité">Interoperability map</h2>
-      <p data-fr="Dans OpenHIE, les systèmes de prestation échangent des données via une couche d’interopérabilité reliée à des services partagés. OpenHIM est une implémentation de référence de cette couche.">In OpenHIE, point-of-service systems exchange health data through an interoperability layer that connects them to shared services. OpenHIM is a reference implementation of that layer.</p>
-
-      <figure class="architecture-figure">
-        <img
-          src="https://openhim.org/img/design/Central-HIM-componentv2.png"
-          alt="OpenHIM interoperability layer and its connections to client systems and shared services"
-          loading="lazy"
-          decoding="async">
-        <figcaption>
-          <a href="https://openhim.org/docs/dev-guide/design-overview/#the-architecture"
-             data-fr="Architecture de la couche d’interopérabilité OpenHIM">OpenHIM interoperability layer architecture</a>
-        </figcaption>
-      </figure>
-
-      <div id="map-diagram"></div>
     </section>
 
     <section id="comparison" class="panel" aria-labelledby="compare-title">
