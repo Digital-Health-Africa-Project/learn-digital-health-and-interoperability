@@ -3,14 +3,6 @@
 [![English](https://img.shields.io/badge/English-0A2540?style=for-the-badge)](#english)
 [![Français](https://img.shields.io/badge/Fran%C3%A7ais-E30613?style=for-the-badge)](#fran%C3%A7ais)
 
-## English
-# Learn Health Data Interoperability and Health Data Spaces
-
-[![English](https://img.shields.io/badge/English-0A2540?style=for-the-badge)](#english)
-[![Français](https://img.shields.io/badge/Fran%C3%A7ais-E30613?style=for-the-badge)](#fran%C3%A7ais)
-
-## English
-
 Hello and welcome to this repository!
 
 Would you like to learn **how health systems exchange and use data, and how health data spaces support sharing across organizations and borders?** This hub brings together curated courses, video lectures, guides, articles, and publications.
