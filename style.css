@@ -612,17 +612,24 @@ footer {
   }
 }
 
-/* Compact, even-height resource cards */
+/* Compact, equal-size resource cards: title, description, details, buttons */
+.cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  grid-auto-rows: 1fr;
+}
+
 .cards .card {
-  padding: .85rem .95rem;
+  padding: .9rem 1rem;
 }
 
 .cards .card h3 {
-  margin: .45rem 0 .3rem;
+  margin: 0 0 .35rem;
+  font-size: 1.08rem;
+  min-height: calc(2 * 1.3em);
 }
 
 .cards .card p:not(.duration) {
-  margin: .2rem 0 .4rem;
+  margin: 0 0 .4rem;
   font-size: .94rem;
   line-height: 1.45;
   min-height: calc(3 * 1.45em);
@@ -633,22 +640,15 @@ footer {
 }
 
 html[lang="fr"] .cards .card p:not(.duration) {
-  -webkit-line-clamp: 6;
+  -webkit-line-clamp: 5;
 }
 
 .cards .card .duration {
-  margin: .1rem 0 .25rem;
-  font-size: .86rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.cards .card .badge {
-  font-size: .78rem;
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.4;
 }
 
 .cards .card .actions {
-  padding-top: .35rem;
+  padding-top: .6rem;
 }
