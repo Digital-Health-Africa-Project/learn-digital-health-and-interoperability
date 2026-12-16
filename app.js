@@ -358,39 +358,18 @@ function resourceCard(item) {
   const card = element('li', '', 'card');
   card.id = 'resource-' + item.id;
 
-  const badges = element('div', '', 'badges');
-  const webinar = webinars.indexOf(item.id);
-  const lecture = utah.indexOf(item.id);
-
-  if (webinar >= 0 || lecture >= 0) {
-    const part = Math.max(webinar, lecture) + 1;
-    badges.append(element(
-      'span',
-      tr(`Start here · Part ${part} of 3`, `Commencer ici · Partie ${part} sur 3`),
-      'badge ribbon'
-    ));
-  }
-
-  const facts = [item.provider, item.type, item.level, item.cost, ...languages(item)];
-  for (const fact of facts.filter(Boolean)) {
-    badges.append(element('span', label(fact), 'badge'));
-  }
-
-  if (item.certificate === true) {
-    badges.append(element(
-      'span',
-      tr('Certificate available', 'Attestation disponible'),
-      'badge'
-    ));
-  }
-
-  card.append(badges, element('h3', item.title));
+  card.append(element('h3', item.title));
 
   const description = french ? item.descriptionFr || item.description : item.description;
   if (description) card.append(element('p', description));
 
-  const details = [item.duration, item.fee].filter(Boolean).map(label).join(' · ');
-  if (details) card.append(element('p', details, 'duration'));
+  const unknown = ['Check provider', 'Not listed'];
+  const price = item.cost === 'Paid' ? item.fee : item.cost;
+  const details = [item.duration, price]
+    .filter(value => value && !unknown.includes(value))
+    .map(label);
+  if (item.certificate === true) details.push(tr('Certificate', 'Attestation'));
+  if (details.length) card.append(element('p', details.join(' · '), 'duration'));
 
   const actions = element('div', '', 'actions');
 
