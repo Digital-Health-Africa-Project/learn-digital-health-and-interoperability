@@ -637,66 +637,6 @@ function recommend() {
   );
 }
 
-function renderMap() {
-  const groups = [
-    [
-      ['Point-of-service systems', 'Systèmes de prestation'],
-      [['Clinical systems', 'Systèmes cliniques', 'OpenHIE']]
-    ],
-    [
-      ['Interoperability layer', 'Couche d’interopérabilité'],
-      [
-        ['OpenHIE framework', 'Cadre OpenHIE', 'OpenHIE'],
-        ['FHIR', 'FHIR', 'FHIR'],
-        ['OpenHIM', 'OpenHIM', 'https://openhim.org/docs/dev-guide/design-overview/']
-      ]
-    ],
-    [
-      ['Shared services', 'Services partagés'],
-      [
-        ['Registries', 'Registres', 'registry'],
-        ['Terminology', 'Terminologie', 'terminology'],
-        ['Shared records', 'Dossiers partagés', 'OpenHIE']
-      ]
-    ],
-    [
-      ['Governance', 'Gouvernance'],
-      [
-        ['AU frameworks', 'Cadres de l’Union africaine', 'African Union'],
-        ['AfCFTA', 'ZLECAf', 'AfCFTA'],
-        ['GDPR', 'RGPD', 'GDPR']
-      ]
-    ]
-  ];
-
-  const sections = groups.map(([heading, nodes]) => {
-    const section = element('section');
-    const controls = element('div', '', 'chips');
-
-    for (const [en, fr, destination] of nodes) {
-      const text = tr(en, fr);
-
-      if (destination.startsWith('https://')) {
-        controls.append(link(text, destination, 'button secondary'));
-      } else {
-        controls.append(button(text, () => {
-          if (!ready) return;
-
-          filters = { ...defaults, q: destination };
-          syncFilters();
-          $('directory-title').focus({ preventScroll: true });
-          $('directory').scrollIntoView();
-        }));
-      }
-    }
-
-    section.append(element('h3', tr(...heading)), controls);
-    return section;
-  });
-
-  $('map-diagram').replaceChildren(...sections);
-}
-
 function renderComparison() {
   const regions = comparison === 'both' ? ['Africa', 'Europe'] : [comparison];
 
@@ -725,7 +665,6 @@ function renderComparison() {
 function renderAll() {
   setLanguageAndTheme();
   renderNav();
-  renderMap();
   if (!ready) return;
 
   filterOptions();
