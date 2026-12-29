@@ -59,7 +59,6 @@ let theme = read(
 );
 let saved = read('health-hub-path', {});
 let resources = [];
-let comparison = 'Africa';
 let ready = false;
 
 if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
@@ -638,9 +637,7 @@ function recommend() {
 }
 
 function renderComparison() {
-  const regions = [comparison];
-
-  const panels = regions.map(region => {
+  const panels = ['Africa', 'Europe'].map(region => {
     const panel = element('div');
     const items = resources.filter(item =>
       ['laws-and-regulations', 'health-data-spaces'].includes(item.topic) &&
@@ -656,10 +653,6 @@ function renderComparison() {
   });
 
   $('compare-content').replaceChildren(...panels);
-
-  for (const control of $('compare-controls').querySelectorAll('[data-compare]')) {
-    control.setAttribute('aria-pressed', String(control.dataset.compare === comparison));
-  }
 }
 
 function renderAll() {
@@ -713,14 +706,6 @@ $('clear').addEventListener('click', () => {
     syncFilters();
     renderComparison();
   }
-});
-
-$('compare-controls').addEventListener('click', event => {
-  const control = event.target.closest('[data-compare]');
-  if (!control) return;
-
-  comparison = control.dataset.compare;
-  if (ready) renderComparison();
 });
 
 $('copy-path').addEventListener('click', () => {
