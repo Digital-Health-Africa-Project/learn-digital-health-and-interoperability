@@ -59,7 +59,7 @@ let theme = read(
 );
 let saved = read('health-hub-path', {});
 let resources = [];
-let comparison = 'both';
+let comparison = 'Africa';
 let ready = false;
 
 if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
@@ -638,7 +638,7 @@ function recommend() {
 }
 
 function renderComparison() {
-  const regions = comparison === 'both' ? ['Africa', 'Europe'] : [comparison];
+  const regions = [comparison];
 
   const panels = regions.map(region => {
     const panel = element('div');
